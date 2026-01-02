@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Framezone Poster Store</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#0f0f0f;
+    color:white;
+}
+header{
+    padding:25px;
+    text-align:center;
+    font-size:42px;
+    font-weight:bold;
+    color:#00cfff;
+    text-shadow:0 0 10px #00cfff;
+}
+
+/* ---------- TABS ---------- */
+.tabs{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding-bottom:30px;
+}
+.tab{
+    border:2px solid #00cfff;
+    background:transparent;
+    color:#00cfff;
+    padding:10px 25px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s;
+}
+.tab:hover,.tab.active{
+    background:#00cfff;
+    color:black;
+    box-shadow:0 0 15px #00cfff;
+}
+
+/* ---------- SECTIONS ---------- */
+.section{display:none;opacity:0;transform:translateY(30px)}
+.section.active{
+    display:block;
+    animation:fade .6s forwards;
+}
+@keyframes fade{
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* ---------- GRID ---------- */
+.grid{
+    padding:60px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+}
+.card{
+    background:#1b1b1b;
+    border-radius:20px;
+    overflow:hidden;
+    cursor:pointer;
+    transform:scale(.9);
+    opacity:0;
+    animation:pop .6s forwards;
+}
+@keyframes pop{
+    to{opacity:1;transform:scale(1)}
+}
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00cfff;
+}
+.card img{
+    width:100%;
+    height:400px;
+    object-fit:contain;
+    background:#111;
+}
+.card p{
+    text-align:center;
+    padding:15px;
+    font-size:22px;
+    color:#00cfff;
+}
+
+/* ---------- SERVICE ---------- */
+.service-box{
+    max-width:700px;
+    margin:60px auto;
+    background:#1b1b1b;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 20px #00cfff;
+}
+
+/* ---------- CART BUTTON ---------- */
+#cartButton{
+    position:fixed;
+    right:30px;
+    bottom:30px;
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    font-size:28px;
+    border:none;
+    background:#00cfff;
+    cursor:pointer;
+    box-shadow:0 0 20px #00cfff;
+}
+
+/* ---------- MODAL ---------- */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.9);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+.modal-content{
+    background:#1c1c1c;
+    padding:30px;
+    border-radius:20px;
+    width:450px;
+    animation:zoom .4s;
+}
+@keyframes zoom{
+    from{transform:scale(.7);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+.modal img{
+    width:100%;
+    border-radius:12px;
+}
+input,textarea,button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:10px;
+    border:none;
+}
+button{
+    background:#00cfff;
+    font-weight:bold;
+    cursor:pointer;
+}
+.close{
+    text-align:right;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>🖼️ Framezone</header>
+
+<nav class="tabs">
+    <button class="tab active" onclick="showSection('home',this)">Home</button>
+    <button class="tab" onclick="showSection('more',this)">More Posters</button>
+    <button class="tab" onclick="showSection('service',this)">Service</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+<div class="grid">
+    <div class="card" onclick="openModal('Porsche 911 GTR3','poster1.jpeg')">
+        <img src="poster1.jpeg"><p>Porsche 911 GTR3</p>
+    </div>
+
+    <div class="card" onclick="openModal('Barcalona','poster2.jpeg')">
+        <img src="poster2.jpeg"><p>Barcalona</p>
+    </div>
+
+    <div class="card" onclick="openModal('BMW M4','poster4.jpeg')">
+        <img src="poster4.jpeg"><p>BMW M4</p>
+    </div>
+
+    <!-- CUSTOM -->
+    <div class="card" onclick="openCustomModal()">
+        <img src="poster6.jpg"><p>Custom Poster 🖌️</p>
+    </div>
+</div>
+</div>
+
+<!-- MORE -->
+<div id="more" class="section">
+<div class="grid">
+    <div class="card" onclick="openModal('Lamine Yamel','poster3.jpeg')">
+        <img src="poster3.jpeg"><p>Lamine Yamel</p>
+    </div>
+
+    <div class="card" onclick="openModal('Porsche 911','poster5.jpeg')">
+        <img src="poster5.jpeg"><p>Porsche 911</p>
+    </div>
+</div>
+</div>
+
+<!-- SERVICE -->
+<div id="service" class="section">
+<div class="service-box">
+    <h2 style="color:#00cfff;">🛠 Our Services</h2>
+    <p>✔ Custom Posters</p>
+    <p>✔ High Quality Print</p>
+    <p>✔ Fast Delivery in Egypt</p>
+    <p>✔ WhatsApp & Email Orders</p>
+</div>
+</div>
+
+<button id="cartButton">🛒</button>
+
+<!-- NORMAL MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+    <div class="close" onclick="closeModal()">✖</div>
+    <h3 id="modalTitle" style="color:#00cfff"></h3>
+    <img id="modalImg">
+</div>
+</div>
+
+<!-- CUSTOM MODAL -->
+<div class="modal" id="customModal">
+<div class="modal-content">
+    <div class="close" onclick="closeCustomModal()">✖</div>
+    <h3 style="color:#00cfff;">Custom Poster</h3>
+
+    <img id="previewImage" style="display:none;margin-bottom:10px;">
+
+    <form action="https://formsubmit.co/oudayoussef772@gmail.com"
+          method="POST" enctype="multipart/form-data">
+
+        <input type="hidden" name="_subject" value="Custom Poster Order">
+        <input type="hidden" name="_captcha" value="false">
+
+        <input type="text" name="Name" placeholder="Your Name" required>
+        <input type="tel" name="Phone" placeholder="Phone Number" required>
+        <textarea name="Address" placeholder="Address" required></textarea>
+
+        <input type="file" name="Photo" accept="image/*"
+               onchange="previewPhoto(event)" required>
+
+        <textarea name="Notes" placeholder="Notes (optional)"></textarea>
+
+        <button type="submit">Order via Email (with photo)</button>
+        <button type="button" onclick="customWhatsApp()">Order via WhatsApp</button>
+    </form>
+</div>
+</div>
+
+<script>
+function showSection(id,btn){
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+}
+function openModal(t,i){
+    modal.style.display="flex";
+    modalTitle.innerText=t;
+    modalImg.src=i;
+}
+function closeModal(){modal.style.display="none"}
+
+function openCustomModal(){customModal.style.display="flex"}
+function closeCustomModal(){customModal.style.display="none"}
+
+function previewPhoto(e){
+    previewImage.src=URL.createObjectURL(e.target.files[0]);
+    previewImage.style.display="block";
+}
+function customWhatsApp(){
+    window.open(
+        "https://wa.me/201208149194?text=Custom Poster Order 📸%0APhoto sent via Email",
+        "_blank"
+    );
+}
+</script>
+
+</body>
+</html>
